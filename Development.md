@@ -22,7 +22,7 @@ bde_volume.close()
 
 **Note that the explicit call to close is not required.**
 
-## Open file-like object
+## Open volume using a file-like object
 ```
 import pybde
 
