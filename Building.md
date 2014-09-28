@@ -449,7 +449,7 @@ sh msvscpp/scripts/vs2010_x64.sh
 
 To build libbde using the Debian package tools make sure you have the following packages installed:
 ```
-sudo apt-get install build-essential debhelper fakeroot autotools-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev libfuse-dev python-dev
+sudo apt-get install build-essential debhelper fakeroot autotools-dev libfuse-dev python-dev
 ```
 
 To build the Debian packages change into the source directory and run:
@@ -474,7 +474,7 @@ sudo dpkg -i libbde_<version>-1_<arch>.deb
 # Using RedHat package tools (RPM)
 To build libbde using the RedHat package tools make sure you have the following packages installed:
 ```
-yum install rpm-build fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel fuse-devel python-devel
+yum install rpm-build fuse-devel python-devel
 ```
 
 To build:
