@@ -15,17 +15,17 @@ To mount a BDE volume you can either:
 
 To mount directly from a device file:
 ```
-bdemount /dev/sda2 /mnt/bdevolume/
+bdemount -r 599907-126192-034078-378543-435050-262383-683309-100661 /dev/sda2 /mnt/bdevolume/
 ```
 
 To mount directly our of a RAW storage media image at a certain offset:
 ```
-bdemount -o 524288 image.raw /mnt/bdevolume/
+bdemount -r 599907-126192-034078-378543-435050-262383-683309-100661 -o 524288 image.raw /mnt/bdevolume/
 ```
 
 Note that bdemount takes an offset in bytes if you're copying the output from mmls multiply by the sector size:
 ```
-bdemount -o $(( 1024 * 512 )) image.raw /mnt/bdevolume/
+bdemount -r 599907-126192-034078-378543-435050-262383-683309-100661 -o $(( 1024 * 512 )) image.raw /mnt/bdevolume/
 ```
 
 This will expose a device file that provides the RAW volume data contained in the BDE volume.
@@ -78,13 +78,13 @@ user_allow_other
 
 Pass "allow_root" to the fuse sub system using the bdemount -X option:
 ```
-bdemount -X allow_root image.raw /mnt/bdevolume/
+bdemount -X allow_root -r 599907-126192-034078-378543-435050-262383-683309-100661 image.raw /mnt/bdevolume/
 ```
 
 ## Windows
 To mount a BDE volume on Windows:
 ```
-bdemount -o 524288 image.raw x:
+bdemount -r 599907-126192-034078-378543-435050-262383-683309-100661 -o 524288 image.raw x:
 ```
 
 At the moment the bdemount keeps a hold on the console.
