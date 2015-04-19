@@ -66,7 +66,7 @@ sudo port install autoconf automake gettext libtool pkgconfig
 Since Microsoft Visual Studio does not come with a Unix shell or equivalent you'll need to use the Windows PowerShell scripts instead:
 ```
 git clone https://github.com/libyal/libbde.git
-cd libbde/
+cd libbde\
 .\synclibs.ps1
 .\autogen.ps1
 ```
