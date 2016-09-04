@@ -4,10 +4,12 @@ Microsoft Windows, as of Vista, to encrypt data on a storage media volume.
 
 Project information:
 
+
 * Status: alpha
 * Licence: LGPLv3+
 
 Supported BDE formats:
+
 
 * BitLocker Windows Vista
 * BitLocker Windows 7 
@@ -15,6 +17,7 @@ Supported BDE formats:
 * BitLocker To Go
 
 Supported protection methods:
+
 
 * clear key
 * password
@@ -24,14 +27,16 @@ Supported protection methods:
 
 Additional features:
 
+
 * support for partial encrypted volumes
 * zeros out the BDE metadata, matches behavior seen on Windows
 
 Work in progress:
 
+
 * Dokan library support
-* Python 3 support
 * Thread-safety in volume API functions
+* BitLocker Windows 10 AES-XTS support
 
 For more information see:
 
