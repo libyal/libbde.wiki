@@ -17,35 +17,41 @@ To mount a BDE volume you can either:
 
 To mount directly from a device file:
 ```
-bdemount -r 599907-126192-034078-378543-435050-262383-683309-100661 /dev/sda2 /mnt/bdevolume/
+bdemount -r 599907-126192-034078-378543-435050-262383-683309-100661 /dev/sda2 /mnt/fuse
 ```
 
 To mount directly our of a RAW storage media image at a certain offset:
 ```
-bdemount -r 599907-126192-034078-378543-435050-262383-683309-100661 -o 524288 image.raw /mnt/bdevolume/
+bdemount -r 599907-126192-034078-378543-435050-262383-683309-100661 -o 524288 image.raw /mnt/fuse
 ```
 
 Note that bdemount takes an offset in bytes if you're copying the output from mmls multiply by the sector size:
 ```
-bdemount -r 599907-126192-034078-378543-435050-262383-683309-100661 -o $(( 1024 * 512 )) image.raw /mnt/bdevolume/
+bdemount -r 599907-126192-034078-378543-435050-262383-683309-100661 -o $(( 1024 * 512 )) image.raw /mnt/fuse
 ```
 
 This will expose a device file that provides the RAW volume data contained in the BDE volume.
 ```
-/mnt/bdevolume/bde1
+/mnt/fuse/bde1
 ```
 
 If you get the error:
 ```
-No sub system to mount BDE volume.
+No sub system to mount BDE.
 ```
 
 That means fuse was not detected when building the bdetools, check if you have fuse-dev installed and if ./configure is able to detect it.
 The last part of the ./configure output shows you this in an overview.
 
-You can now mount the device file as a loopback device:
+If your operating system supports loop devices, such as Linux, mount can be used
+to mount the device file as a loop device:
 ```
-mount -o loop,ro /mnt/bdevolume/bde1 /mnt/ntfs_file_system
+mount -o loop,ro /mnt/fuse/bde1 /mnt/file_system
+```
+
+On Mac OS hdiutil can be used to mount the device file:
+```
+hdiutil attach -imagekey diskimage-class=CRawDiskImage -nomount /mnt/fuse/bde1
 ```
 
 ## Obtaining the volume offset
@@ -65,7 +71,7 @@ Or directly on a partitioned RAW storage media image file:
 fdisk -l image.raw
 ```
 
-## Why is /mnt/bdevolume/ not accessible as root
+## Why is /mnt/fuse not accessible as root
 By default fuse prevents root access to the mount point when a BDE volume is mounted.
 To enable this functionality first check the fuse documentation.
 
@@ -81,7 +87,7 @@ user_allow_other
 
 Pass "allow_root" to the fuse sub system using the bdemount -X option:
 ```
-bdemount -X allow_root -r 599907-126192-034078-378543-435050-262383-683309-100661 image.raw /mnt/bdevolume/
+bdemount -X allow_root -r 599907-126192-034078-378543-435050-262383-683309-100661 image.raw /mnt/fuse
 ```
 
 ## Windows
@@ -98,14 +104,14 @@ X:\BDE1
 ```
 
 # Unmounting
-You can unmount /mnt/bdevolume/ using umount:
+You can unmount /mnt/fuse using umount:
 ```
-umount /mnt/bdevolume/
+umount /mnt/fuse
 ```
 
 Or fusermount:
 ```
-fusermount -u /mnt/bdevolume/
+fusermount -u /mnt/fuse
 ```
 
 ## Windows

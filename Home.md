@@ -1,5 +1,5 @@
-libbde is a library to access the BitLocker Drive Encryption (BDE) format. 
-BitLocker Drive Encryption (BDE) is a volume-based encryption method used by 
+libbde is a library to access the BitLocker Drive Encryption (BDE) format.
+BitLocker Drive Encryption (BDE) is a volume-based encryption method used by
 Microsoft Windows, as of Vista, to encrypt data on a storage media volume.
 
 Project information:
@@ -12,9 +12,16 @@ Supported BDE formats:
 
 
 * BitLocker Windows Vista
-* BitLocker Windows 7 
-* BitLocker Windows 8 (Consumer Preview)
+* BitLocker Windows 7
+* BitLocker Windows 8
+* BitLocker Windows 10
 * BitLocker To Go
+
+Supported encryption methods:
+
+
+* AES-CBC
+* AES-XTS
 
 Supported protection methods:
 
@@ -24,6 +31,17 @@ Supported protection methods:
 * recovery password
 * start-up key
 * FKEV and/or TWEAK key data
+
+Unsupported BDE formats:
+
+
+* Bitlocker Used Disk Space Only encryption
+
+Unsupported protection methods:
+
+
+* Trusted Platform Module (TPM)
+* SID-based protector
 
 Additional features:
 
@@ -36,7 +54,6 @@ Work in progress:
 
 * Dokan library support
 * Thread-safety in volume API functions
-* BitLocker Windows 10 AES-XTS support
 
 For more information see:
 
