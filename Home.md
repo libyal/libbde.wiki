@@ -4,12 +4,10 @@ Microsoft Windows, as of Vista, to encrypt data on a storage media volume.
 
 Project information:
 
-
 * Status: alpha
 * Licence: LGPLv3+
 
 Supported BDE formats:
-
 
 * BitLocker Windows Vista
 * BitLocker Windows 7
@@ -19,12 +17,10 @@ Supported BDE formats:
 
 Supported encryption methods:
 
-
 * AES-CBC
 * AES-XTS
 
 Supported protection methods:
-
 
 * clear key
 * password
@@ -34,23 +30,19 @@ Supported protection methods:
 
 Unsupported BDE formats:
 
-
 * Bitlocker Used Disk Space Only encryption
 
 Unsupported protection methods:
-
 
 * Trusted Platform Module (TPM)
 * SID-based protector
 
 Additional features:
 
-
 * support for partial encrypted volumes
 * zeros out the BDE metadata, matches behavior seen on Windows
 
 Work in progress:
-
 
 * Dokan library support
 * Thread-safety in volume API functions

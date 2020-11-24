@@ -61,7 +61,7 @@ The source from the git repository will not work without synchronizing the libra
 ### Debian/Ubuntu
 On Debian based Linux distributions such as Ubuntu install the following packages:
 ```
-sudo apt-get install git autoconf automake autopoint libtool pkg-config
+sudo apt install git autoconf automake autopoint libtool pkg-config
 ```
 
 ### macOS
@@ -144,6 +144,13 @@ To make static executables add --enable-static-executables=yes to configure, .e.
 ./configure --enable-static-executables=yes
 ```
 
+Check if the executables can be run.
+
+Disable multi-thread support with `--enable-multi-threading-support=no` if you get an error similar to:
+```
+libcthreads_read_write_lock_grab_for_write: unable to lock read/write lock for write with error: Deadlock condition detected.
+```
+
 ## Python-bindings
 To compile the Python-bindings you'll need the Python development files.
 
@@ -169,7 +176,7 @@ If you want to use Cygwin to build libbde make sure to have the following packag
 * libtool
 * make
 * pkg-config
-* openssl-devel (optional but recommended, can be disabled by --with-openssl=no)
+* libssl-devel (optional but recommended, can be disabled by --with-openssl=no)
 
 After following the GNU Compiler Collection (GCC) build instructions you should end up with the following DLL:
 ```
@@ -477,7 +484,7 @@ This will create a subdirectory named vs2010 which contains the Visual Studio
 
 To build libbde using the Debian package tools make sure you have the following packages installed:
 ```
-sudo apt-get install build-essential debhelper fakeroot autotools-dev libssl-dev libfuse-dev python-all-dev python3-all-dev
+sudo apt install build-essential debhelper fakeroot autotools-dev libssl-dev libfuse-dev python-dev python-setuptools python3-dev python3-setuptools
 ```
 
 If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
@@ -502,10 +509,21 @@ To install, e.g. the library:
 sudo dpkg -i libbde_<version>-1_<arch>.deb
 ```
 
+## Troubleshooting
+
+```
+dpkg-source: error: can't build with source format '3.0 (quilt)': no upstream tarball' found at ../libbde-<version>.orig.tar.{bz2,gz,lzma,xz}
+```
+
+This means dpkg-buildpackage cannot find the source distribution package. Make sure it is provided as:
+```
+../libbde-<version>.orig.tar.gz
+```
+
 # Using RedHat package tools (RPM)
 To build libbde using the RedHat package tools make sure you have the following packages installed:
 ```
-yum install rpm-build openssl-devel fuse-devel python-devel python3-devel
+dnf install rpm-build openssl-devel fuse-devel python-devel python3-devel
 ```
 
 To build:
