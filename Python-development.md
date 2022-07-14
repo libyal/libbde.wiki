@@ -25,17 +25,21 @@ Since pybde is a wrapper around libbde it does not have a separate version.
 
 # Open volume
 
+## Open a volume by path
+
 ```
 bde_volume = pybde.volume()
 
 bde_volume.open("image.raw")
 
+...
+
 bde_volume.close()
 ```
 
-The explicit call to bde_volume.close() is not required.
+The explicit call to bde_volume.close() is not required. Close only must be called once all operations on the volume have been completed.
 
-# Open volume using a file-like object
+## Open a volume using a file-like object
 
 ```
 file_object = open("image.raw", "rb")
@@ -44,10 +48,12 @@ bde_volume = pybde.volume()
 
 bde_volume.open_file_object(file_object)
 
+...
+
 bde_volume.close()
 ```
 
-The explicit call to bde_volume.close() is not required.
+The explicit call to bde_volume.close() is not required. Close only must be called once all operations on the volume have been completed and will not close the file-like object itself.
 
 # Also see
 
