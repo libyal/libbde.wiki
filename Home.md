@@ -51,5 +51,5 @@ For more information see:
 
 * [How to build from source](https://github.com/libyal/libbde/wiki/Building)
 * [Downloads](https://github.com/libyal/libbde/releases)
-* [Documentation](https://github.com/libyal/libbde/tree/master/documentation)
+* [Documentation](https://github.com/libyal/libbde/tree/main/documentation)
 
