@@ -18,19 +18,53 @@ Or directly packaged with different package managers:
 
 # Getting the source
 ## Source distribution package
+
 To retrieve the source distribution package go to the [downloads](https://github.com/libyal/libbde/releases) page and download the file named:
+
 ```
 libbde-alpha-<version>.tar.gz
 ```
 
 To extract the source distribution package run:
+
 ```
 tar xfv libbde-alpha-<version>.tar.gz
 ```
 
 This will create the source directory:
+
 ```
 libbde-<version>
+```
+
+### Verification
+
+The source distribution package can be verified with the corresponding .asc file:
+
+```
+gpg --verify libbde-alpha-<version>.tar.gz.asc libbde-alpha-<version>.tar.gz
+```
+
+Where the corresponding public key can be found on [keyserver.ubuntu.com](http://keyserver.ubuntu.com:11371/pks/lookup?fingerprint=on&op=index&search=0x0ED9020DA90D3F6E70BD3945D9625E5D7AD0177E)
+
+A successful verification will look similar to:
+
+```
+gpg: Signature made Sun 01 Jan 2017 09:28:04 AM CET using RSA key ID 7AD0177E
+gpg: lookup_hashtable failed: eof
+gpg: Good signature from "Joachim Metz <joachim.metz@gmail.com>"
+gpg: lookup_hashtable failed: eof
+gpg: WARNING: This key is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: 0ED9 020D A90D 3F6E 70BD  3945 D962 5E5D 7AD0 177E
+```
+
+An unsuccessful verification will look similar to:
+
+```
+gpg: Signature made Sun 01 Jan 2017 09:28:04 AM CET using RSA key ID 7AD0177E
+gpg: lookup_hashtable failed: eof
+gpg: BAD signature from "Joachim Metz <joachim.metz@gmail.com>"
 ```
 
 ## Git
@@ -167,7 +201,7 @@ To compile the Python-bindings you'll need the Python development files.
 
 Make sure that on:
 
-* a Linux machine, you have python3-dev (Debian-based) or python3-devel (RedHat-based) installed.
+* a Linux machine, you have python3-dev (Debian-based) or python3-devel (RedHat-based), and python3-setuptools (since m4/python.m4 uses distutils) installed.
 * a macOS machine, XCode if you're using a different Python source tree see macOS notes below.
 
 Adding --enable-python when running ./configure will enable the Python-bindings to be build.
@@ -357,12 +391,12 @@ To compile the pybde Python-bindings you'll need the Python development files wh
 The Microsoft Visual Studio files are configured to look in:
 
 ```
-C:\Python2.7\
+C:\Python3.12\
 ```
 
 If you want to have the Python development files in a different location you'll have to change the pybde Microsoft Visual Studio settings.
 
-Note that the VSDebug build of the Python-bindings will fail since the Python development files do not come with python2.7_d.lib.
+Note that the VSDebug build of the Python-bindings will fail since the Python development files do not come with python3.12_d.lib.
 
 If you do not intend to build the Python-bindings you can safely ignore build errors regarding: pybde.
 
