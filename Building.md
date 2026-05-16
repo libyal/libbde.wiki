@@ -14,7 +14,7 @@ Or directly packaged with different package managers:
 * [Using Debian package tools (DEB)](Building#using-debian-package-tools-deb)
 * [Using RedHat package tools (RPM)](Building#using-redhat-package-tools-rpm)
 * [Using macOS pkgbuild](Building#using-macos-pkgbuild)
-* [Using setup.py](Building#using-setuppy)
+* [Building a Python wheel](Building#building-a-python-wheel)
 
 # Getting the source
 ## Source distribution package
@@ -471,15 +471,15 @@ Configuration Properties -> General -> Platform Toolset
 
 Into "Windows7.1SDK" or equivalent.
 
-### msvscpp-convert script
+### msvscpp_convert script
 
 If you've Python installed on your Visual Studio build machine you can try
-running [msvscpp-convert](https://github.com/libyal/vstools/wiki/msvscpp-convert-script)
+running [msvscpp_convert](https://github.com/libyal/vstools/wiki/msvscpp-convert-script)
 to convert the Visual Studio 2008 solution files to 2010 format and add the x64
 settings for you with the option `--extend-with-x64`.
 
 ```
-msvscpp-convert.py --extend-with-x64 --output-format 2010 msvscpp\libbde.sln
+msvscpp_convert.py --extend-with-x64 --output-format 2010 msvscpp\libbde.sln
 ```
 
 This will create a subdirectory named vs2010 which contains the Visual Studio
@@ -490,7 +490,7 @@ This will create a subdirectory named vs2010 which contains the Visual Studio
 To build libbde using the Debian package tools make sure you have the following packages installed:
 
 ```
-sudo apt install autotools-dev build-essential debhelper dh-autoreconf dh-python fakeroot pkg-config libssl-dev libfuse-dev python3-dev python3-setuptools
+sudo apt install autotools-dev build-essential debhelper dh-autoreconf dh-python fakeroot libfuse-dev libssl-dev pkg-config python3-dev python3-setuptools
 ```
 
 If you downloaded the source using git make sure to run ./configure at least once to generate the dpkg packaging files.
@@ -604,16 +604,18 @@ To create a distributable disk image:
 hdiutil create ../libbde-<version>.dmg -srcfolder ../libbde-<version>.pkg -fs HFS+
 ```
 
-# Using setup.py
-setup.py can be used to create a Python-binding only build.
+# Building a Python wheel
+The Python build module can be used to create a Python wheel.
+
+To create a wheel in the dist sub directory:
 
 ```
-python setup.py build
-sudo python setup.py install
+python -m build --outdir=dist --wheel
 ```
 
-For more details see:
+To install the wheel:
+
 ```
-python setup.py --help
+python -m pip install --find-links=dist --no-index libbde-python
 ```
 
